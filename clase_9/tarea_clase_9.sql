@@ -103,7 +103,7 @@ GROUP BY city;
 -- Ejercicio 3
 SELECT *
 FROM apartments
-WHERE bedrooms >= 2 AND area_m2 >= 60;
+WHERE bedrooms >= 2 AND area_m2 < 60;
 
 
 -- -------------Parte 2--------------------
