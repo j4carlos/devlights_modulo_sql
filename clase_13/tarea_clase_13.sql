@@ -158,9 +158,10 @@ FROM prueba_indices
 WHERE cliente_id = 42;
 
 /*
-  - Sin índice -> Tipo de scan: Seq Scan | Execution Time: 99.579 ms
-  - Con índice -> Tipo de scan: <Index Scan / Bitmap Index Scan> | Execution Time: 0.533 ms (!!!)
-  - Con índice va casi x200 veces mas rapido en la prueba
+  - Se hicieron dos pruebas (una nueva por peticion de correcion)
+  - Sin índice -> Tipo de scan: Seq Scan | Execution Time: 99.579 ms / 95.774 ms
+  - Con índice -> Tipo de scan: Bitmap Index Scan + Bitmap Heap Scan | Execution Time: 0.533 ms / 0.427 ms
+  - Con índice va casi x200 veces mas rapido en las pruebas (x186.8 y x224.3)
 */
 
 DROP TABLE prueba_indices;
