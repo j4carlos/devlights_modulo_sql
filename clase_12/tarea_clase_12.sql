@@ -66,10 +66,10 @@ SELECT
     v.id AS venta_id,
     c.nombre AS cliente,
     v.fecha,
-    SUM(vp.cantidad) AS total_unidades
+    COALESCE(SUM(vp.cantidad), 0) AS total_unidades
 FROM ventas v
 INNER JOIN clientes c ON v.cliente_id = c.id
-INNER JOIN venta_productos vp ON v.id = vp.venta_id
+LEFT JOIN venta_productos vp ON v.id = vp.venta_id
 GROUP BY v.id, c.nombre, v.fecha
 ORDER BY v.fecha DESC;
 
@@ -102,7 +102,7 @@ SELECT
     v.id AS venta_id,
     c.nombre AS cliente,
     mp.nombre AS metodo_pago,
-    COUNT(vp.producto_id) AS productos_distintos
+    COUNT(DISTINCT vp.producto_id) AS productos_distintos
 FROM ventas v
 INNER JOIN clientes c ON v.cliente_id = c.id
 INNER JOIN metodos_pago mp ON v.metodo_pago_id = mp.id
@@ -126,3 +126,13 @@ ORDER BY ventas_distintas DESC, proveedor ASC;
 	y descarta tanto a los proveedores sin productos como a los
 	que tienen productos nunca vendidos
 */
+-- Doble LEFT JOIN
+SELECT
+    pv.id,
+    pv.nombre AS proveedor,
+    COUNT(DISTINCT vp.venta_id) AS ventas_distintas
+FROM proveedores pv
+LEFT JOIN productos pd ON pv.id = pd.proveedor_id
+LEFT JOIN venta_productos vp ON pd.id = vp.producto_id
+GROUP BY pv.id, pv.nombre
+ORDER BY ventas_distintas DESC, proveedor ASC;
